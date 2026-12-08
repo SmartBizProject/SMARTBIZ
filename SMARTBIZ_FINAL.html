@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081525">
+<title>SMARTBIZ — Business Calculator</title>
+<style>
+:root{--bg:#071321;--panel:#0d1d30;--panel2:#11243a;--line:#20364e;--gold:#e8bd63;--gold2:#f5d994;--text:#edf3fa;--muted:#9aadc2;--green:#55d6a0;--red:#ff7d83;--shadow:0 18px 50px rgba(0,0,0,.24)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% -10%,#18314a 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1120px;margin:auto;padding:22px 18px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 2px 24px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#f6d990,#b98431);display:grid;place-items:center;color:#172438;font-weight:950;font-size:20px;box-shadow:0 8px 25px #d6a64a30}
+.brand-name{font-size:18px;font-weight:850;letter-spacing:1.8px}
+.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:2px}
+.status{border:1px solid #34506a;color:#b8c9da;border-radius:99px;padding:8px 12px;font-size:11px;white-space:nowrap}
+.hero{padding:30px;border:1px solid #294057;border-radius:24px;background:linear-gradient(120deg,#10253b,#0b1b2d 65%,#142b42);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #d6ad5b30;border-radius:50%;right:-65px;top:-100px;box-shadow:0 0 0 25px #d6ad5b08,0 0 0 55px #d6ad5b06}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(27px,5vw,43px);line-height:1.12;margin:12px 0 10px;max-width:650px}
+.hero p{margin:0;color:#b4c3d3;max-width:590px;line-height:1.65;font-size:14px}
+.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+.hero-note{font-size:11px;color:#9fb1c4}
+.gold-line{height:3px;width:52px;border-radius:5px;background:var(--gold);margin-bottom:18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:20px 0 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#0b1a2b;color:#aebfd0;padding:11px 15px;border-radius:12px;font-size:12px;font-weight:750;transition:.2s}
+.tab.active{background:linear-gradient(135deg,#f1d28d,#c99540);color:#172438;border-color:transparent;box-shadow:0 7px 22px #d2a24a25}
+.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);gap:16px;align-items:start}
+.card{background:linear-gradient(160deg,#102239,#0b1a2b);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.card h2{font-size:18px;margin:0 0 6px}
+.desc{font-size:12px;color:var(--muted);line-height:1.55;margin:0 0 22px}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-size:11px;color:#b7c7d8;font-weight:700}
+.input-wrap{position:relative}
+input,select{width:100%;background:#081727;border:1px solid #294159;border-radius:11px;color:var(--text);padding:12px 13px;outline:none;min-height:45px;transition:.2s}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e8bd6317}
+input::placeholder{color:#60758b}
+.hint{font-size:10px;color:#8196ac;line-height:1.4}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.primary,.secondary{border:0;border-radius:11px;padding:12px 17px;font-weight:800;font-size:12px}
+.primary{background:linear-gradient(135deg,#f4d995,#c9943e);color:#172438;position:relative;overflow:hidden;box-shadow:0 7px 18px #d6a64a24;transition:transform .16s ease,box-shadow .2s ease,filter .2s ease}.primary:hover{filter:brightness(1.07);box-shadow:0 10px 24px #d6a64a38}.primary:active,.primary.pressed{transform:translateY(3px) scale(.965);box-shadow:0 2px 7px #d6a64a25;filter:brightness(.94)}.primary:focus-visible,.tab:focus-visible,.secondary:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}.primary::after{content:"";position:absolute;inset:-60% auto -60% -35%;width:25%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff80,transparent);opacity:0}.primary:active::after{left:120%;opacity:1;transition:left .45s ease,opacity .1s}
+.secondary{background:#172c43;border:1px solid #314a63;color:#c6d4e2}
+.result-card{position:sticky;top:16px;animation:resultIn .48s cubic-bezier(.2,.8,.2,1) both}@keyframes resultIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.result-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.result-top span{font-size:10px;letter-spacing:1.4px;color:var(--gold);font-weight:850}
+.result-badge{font-size:10px;color:#b9c9d9;background:#1a3048;border:1px solid #34506a;padding:6px 9px;border-radius:99px}
+.main-result{padding:19px;border-radius:15px;background:linear-gradient(135deg,#18334c,#10243a);border:1px solid #34516a;margin-bottom:14px}
+.main-result .label{font-size:11px;color:#afc0d0}
+.main-result strong{display:block;font-size:clamp(25px,4vw,33px);color:var(--gold2);margin-top:7px;letter-spacing:-.7px;overflow-wrap:anywhere}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{padding:13px;border:1px solid #263e56;background:#0b1a2a;border-radius:13px;min-width:0}
+.metric span{font-size:10px;color:#92a6bb;display:block;margin-bottom:6px}
+.metric strong{font-size:15px;overflow-wrap:anywhere}
+.metric .positive{color:var(--green)}
+.metric .negative{color:var(--red)}
+.result-foot{font-size:10px;color:#8297ad;line-height:1.5;margin:15px 2px 0}
+.breakdown{margin-top:17px;border-top:1px solid #263e56;padding-top:14px}
+.breakdown h3{font-size:11px;color:#c5d2df;margin:0 0 10px}
+.break-row{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#9fb1c4;margin:8px 0}
+.break-row b{color:#e6edf5;text-align:right}
+.hidden{display:none!important}.result-hidden{display:none!important}
+.section-title{font-size:12px;color:var(--gold);font-weight:850;letter-spacing:1.5px;margin:25px 2px 12px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.info{border:1px solid var(--line);background:#0c1b2b;border-radius:15px;padding:15px}
+.info b{font-size:12px;display:block;margin:8px 0 5px}
+.info p{font-size:10px;color:var(--muted);line-height:1.5;margin:0}
+.info-icon{color:var(--gold);font-size:19px}.about-card{background:linear-gradient(145deg,#102239,#0b1a2b);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.about-card p{color:var(--muted);font-size:12px;line-height:1.8;margin:9px 0}.team-wrap{max-width:760px;margin:0 auto}.team-heading{text-align:center;margin-bottom:20px}.team-heading .eyebrow{margin-bottom:9px}.team-heading h2{font-size:25px;margin:0 0 7px}.team-heading p{font-size:11px;color:var(--muted);letter-spacing:1.5px}.team-list{display:grid;grid-template-columns:1fr 1fr;gap:11px}.team-member{display:flex;align-items:center;gap:12px;background:#0b1a2b;border:1px solid #294159;border-radius:14px;padding:13px}.team-number{width:35px;height:35px;flex:0 0 35px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#f4d995,#c9943e);color:#172438;font-weight:900}.team-member strong{font-size:12px}.team-class{margin-top:17px;text-align:center;border:1px solid #3b5065;background:#142940;color:var(--gold2);padding:12px;border-radius:12px;font-weight:850;letter-spacing:1.4px;font-size:12px}
+footer{margin-top:26px;border-top:1px solid #20364e;padding:17px 2px 0;display:flex;justify-content:space-between;gap:12px;color:#71869c;font-size:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e8bd63;color:#172438;padding:11px 16px;border-radius:10px;font-size:12px;font-weight:800;transition:.25s;box-shadow:var(--shadow);z-index:5}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.app{padding:14px 13px 34px}.hero{padding:23px 20px}.layout{grid-template-columns:1fr}.result-card{position:static}.info-grid{grid-template-columns:1fr}.hero-bottom{align-items:flex-start;flex-direction:column}.card{padding:18px}}
+@media(max-width:390px){.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.status{font-size:9px;padding:7px 9px}.metrics{gap:8px}.metric{padding:11px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">S</div><div><div class="brand-name">SMARTBIZ</div><div class="brand-sub">BUSINESS CALCULATOR</div></div></div>
+  <div class="status">● TOOL GRATIS · OFFLINE READY</div>
+</header>
+
+<section class="hero">
+  <div class="gold-line"></div>
+  <div class="eyebrow">Make smarter business decisions</div>
+  <h1>Hitung Lebih Cepat,<br><span style="color:var(--gold)">Hasil Lebih Tepat.</span></h1>
+  <p>Alat bantu sederhana untuk menghitung modal, menentukan harga jual, memperkirakan keuntungan, dan mengetahui titik impas usaha.</p>
+  <div class="hero-bottom"><div class="hero-note">Solusi praktis untuk menghitung dan merencanakan keuntungan bisnis.</div><div class="eyebrow">EST. FOR ENTREPRENEURS</div></div>
+</section>
+
+<nav class="tabs" aria-label="Menu kalkulator">
+  <button class="tab active" data-tab="profit">Keuntungan</button>
+  <button class="tab" data-tab="price">Harga Jual</button>
+  <button class="tab" data-tab="target">Target Laba</button>
+  <button class="tab" data-tab="sales">Simulasi Penjualan</button>
+  <button class="tab" data-tab="bep">BEP / Titik Impas</button>
+  <button class="tab" data-tab="team">Our Team</button>
+</nav>
+
+<main>
+<section class="layout panel" id="panel-profit">
+  <div class="card">
+    <h2>Kalkulator Keuntungan Usaha</h2><p class="desc">Masukkan total modal dan hasil penjualan untuk mengetahui laba atau rugi usaha.</p>
+    <div class="field-grid">
+      <div class="field"><label for="pModal">Total modal (Rp)</label><input id="pModal" type="number" min="0" step="any" value="500000" placeholder="Contoh: 500000"></div>
+      <div class="field"><label for="pRevenue">Total penjualan (Rp)</label><input id="pRevenue" type="number" min="0" step="any" value="750000" placeholder="Contoh: 750000"></div>
+      <div class="field full"><label for="pOther">Biaya tambahan (Rp)</label><input id="pOther" type="number" min="0" step="any" value="50000" placeholder="Contoh: 50000"><div class="hint">Contoh: biaya kemasan, transportasi, atau biaya operasional lain.</div></div>
+    </div>
+    <div class="actions"><button class="primary" id="calcProfit">Hitung keuntungan</button><button class="secondary" data-reset="profit">Reset</button></div>
+  </div>
+  <aside class="card result-card result-hidden" id="result-profit">
+    <div class="result-top"><span>HASIL PERHITUNGAN</span><div class="result-badge">01 / PROFIT</div></div>
+    <div class="main-result"><div class="label" id="profitLabel">Keuntungan bersih</div><strong id="profitValue">Rp200.000</strong></div>
+    <div class="metrics"><div class="metric"><span>Total biaya</span><strong id="profitCost">Rp550.000</strong></div><div class="metric"><span>Margin keuntungan</span><strong id="profitMargin">26,67%</strong></div></div>
+    <div class="breakdown"><h3>RINGKASAN</h3><div class="break-row"><span>Total penjualan</span><b id="profitSales">Rp750.000</b></div><div class="break-row"><span>Total modal + biaya</span><b id="profitTotal">Rp550.000</b></div></div>
+    <p class="result-foot">Hasil merupakan estimasi berdasarkan angka yang kamu masukkan. Pastikan semua biaya usaha sudah dihitung.</p>
+  </aside>
+</section>
+
+<section class="layout panel hidden" id="panel-price">
+  <div class="card">
+    <h2>Kalkulator Harga Jual</h2><p class="desc">Tentukan harga jual berdasarkan modal per produk dan target margin keuntungan.</p>
+    <div class="field-grid">
+      <div class="field"><label for="cCost">Modal per produk (Rp)</label><input id="cCost" type="number" min="0" value="10000"></div>
+      <div class="field"><label for="cExtra">Biaya tambahan per produk (Rp)</label><input id="cExtra" type="number" min="0" value="2000"></div>
+      <div class="field full"><label for="cMargin">Target margin keuntungan (%)</label><input id="cMargin" type="number" min="0" max="99.9" step="0.1" value="30"><div class="hint">Margin adalah persentase keuntungan dari harga jual. Masukkan angka di bawah 100%.</div></div>
+    </div>
+    <div class="actions"><button class="primary" id="calcPrice">Hitung harga jual</button><button class="secondary" data-reset="price">Reset</button></div>
+  </div>
+  <aside class="card result-card result-hidden">
+    <div class="result-top"><span>REKOMENDASI HARGA</span><div class="result-badge">02 / PRICING</div></div>
+    <div class="main-result"><div class="label">Harga jual yang disarankan</div><strong id="priceValue">Rp17.143</strong></div>
+    <div class="metrics"><div class="metric"><span>Total biaya per produk</span><strong id="priceCost">Rp12.000</strong></div><div class="metric"><span>Estimasi laba per produk</span><strong class="positive" id="priceProfit">Rp5.143</strong></div></div>
+    <div class="breakdown"><h3>RINCIAN</h3><div class="break-row"><span>Target margin</span><b id="priceMargin">30%</b></div><div class="break-row"><span>Harga dibulatkan ke atas</span><b id="priceRounded">Rp17.200</b></div></div>
+    <p class="result-foot">Harga jual merupakan rekomendasi hitungan, bukan jaminan produk akan terjual. Sesuaikan dengan kondisi pasar.</p>
+  </aside>
+</section>
+
+<section class="layout panel hidden" id="panel-target">
+  <div class="card">
+    <h2>Kalkulator Target Laba</h2><p class="desc">Cari tahu berapa banyak produk yang perlu dijual untuk mencapai target keuntungan.</p>
+    <div class="field-grid">
+      <div class="field"><label for="tPrice">Harga jual per produk (Rp)</label><input id="tPrice" type="number" min="0" value="20000"></div>
+      <div class="field"><label for="tCost">Biaya per produk (Rp)</label><input id="tCost" type="number" min="0" value="12000"></div>
+      <div class="field full"><label for="tGoal">Target keuntungan (Rp)</label><input id="tGoal" type="number" min="0" value="500000"></div>
+      <div class="field full"><label for="tFixed">Biaya tetap (Rp)</label><input id="tFixed" type="number" min="0" value="100000"><div class="hint">Biaya yang tidak berubah berdasarkan jumlah produk, misalnya sewa tempat.</div></div>
+    </div>
+    <div class="actions"><button class="primary" id="calcTarget">Hitung target</button><button class="secondary" data-reset="target">Reset</button></div>
+  </div>
+  <aside class="card result-card result-hidden">
+    <div class="result-top"><span>TARGET PENJUALAN</span><div class="result-badge">03 / GOAL</div></div>
+    <div class="main-result"><div class="label">Jumlah minimal produk</div><strong id="targetUnits">75 unit</strong></div>
+    <div class="metrics"><div class="metric"><span>Kontribusi per produk</span><strong id="targetContribution">Rp8.000</strong></div><div class="metric"><span>Target laba</span><strong id="targetGoal">Rp500.000</strong></div></div>
+    <div class="breakdown"><h3>ESTIMASI SAAT TARGET TERCAPAI</h3><div class="break-row"><span>Total omzet</span><b id="targetRevenue">Rp1.500.000</b></div><div class="break-row"><span>Estimasi laba bersih</span><b id="targetNet">Rp500.000</b></div></div>
+    <p class="result-foot" id="targetNote">Jumlah dibulatkan ke atas agar target keuntungan tercapai.</p>
+  </aside>
+</section>
+
+<section class="layout panel hidden" id="panel-sales">
+  <div class="card">
+    <h2>Simulasi Penjualan</h2><p class="desc">Simulasikan hasil penjualan berdasarkan jumlah produk yang diperkirakan terjual.</p>
+    <div class="field-grid">
+      <div class="field"><label for="sQty">Jumlah produk terjual (unit)</label><input id="sQty" type="number" min="0" step="1" value="50"></div>
+      <div class="field"><label for="sPrice">Harga jual per produk (Rp)</label><input id="sPrice" type="number" min="0" value="15000"></div>
+      <div class="field"><label for="sCost">Modal per produk (Rp)</label><input id="sCost" type="number" min="0" value="9000"></div>
+      <div class="field"><label for="sFixed">Biaya tetap (Rp)</label><input id="sFixed" type="number" min="0" value="50000"></div>
+    </div>
+    <div class="actions"><button class="primary" id="calcSales">Simulasikan</button><button class="secondary" data-reset="sales">Reset</button></div>
+  </div>
+  <aside class="card result-card result-hidden">
+    <div class="result-top"><span>SIMULASI BISNIS</span><div class="result-badge">04 / SALES</div></div>
+    <div class="main-result"><div class="label">Estimasi laba / rugi</div><strong id="salesProfit">Rp250.000</strong></div>
+    <div class="metrics"><div class="metric"><span>Total omzet</span><strong id="salesRevenue">Rp750.000</strong></div><div class="metric"><span>Total modal variabel</span><strong id="salesVariable">Rp450.000</strong></div></div>
+    <div class="breakdown"><h3>RINCIAN PENJUALAN</h3><div class="break-row"><span>Jumlah terjual</span><b id="salesQty">50 unit</b></div><div class="break-row"><span>Biaya tetap</span><b id="salesFixed">Rp50.000</b></div><div class="break-row"><span>Margin laba</span><b id="salesMargin">33,33%</b></div></div>
+    <p class="result-foot">Simulasi membantu memperkirakan hasil. Penjualan aktual dapat berbeda dari perkiraan.</p>
+  </aside>
+</section>
+
+<section class="layout panel hidden" id="panel-bep">
+  <div class="card">
+    <h2>Kalkulator BEP (Titik Impas)</h2><p class="desc">Hitung jumlah minimal produk yang harus dijual agar pendapatan menutup seluruh biaya.</p>
+    <div class="field-grid">
+      <div class="field"><label for="bFixed">Total biaya tetap (Rp)</label><input id="bFixed" type="number" min="0" value="300000"></div>
+      <div class="field"><label for="bPrice">Harga jual per produk (Rp)</label><input id="bPrice" type="number" min="0" value="20000"></div>
+      <div class="field full"><label for="bVariable">Biaya variabel per produk (Rp)</label><input id="bVariable" type="number" min="0" value="12000"></div>
+    </div>
+    <div class="actions"><button class="primary" id="calcBep">Hitung BEP</button><button class="secondary" data-reset="bep">Reset</button></div>
+  </div>
+  <aside class="card result-card result-hidden">
+    <div class="result-top"><span>TITIK IMPAS USAHA</span><div class="result-badge">05 / BREAK EVEN</div></div>
+    <div class="main-result"><div class="label">Minimal penjualan untuk impas</div><strong id="bepUnits">38 unit</strong></div>
+    <div class="metrics"><div class="metric"><span>BEP dalam rupiah</span><strong id="bepRevenue">Rp750.000</strong></div><div class="metric"><span>Kontribusi per produk</span><strong id="bepContribution">Rp8.000</strong></div></div>
+    <div class="breakdown"><h3>RINCIAN</h3><div class="break-row"><span>Biaya tetap</span><b id="bepFixed">Rp300.000</b></div><div class="break-row"><span>Harga jual</span><b id="bepPrice">Rp20.000</b></div><div class="break-row"><span>Biaya variabel</span><b id="bepVariable">Rp12.000</b></div></div>
+    <p class="result-foot">BEP adalah kondisi ketika total pendapatan sama dengan total biaya, sehingga usaha belum untung maupun rugi.</p>
+  </aside>
+</section>
+<section class="panel hidden" id="panel-team">
+  <div class="team-wrap">
+    <div class="team-heading"><div class="eyebrow">Meet the team</div><h2>OUR TEAM</h2><p>SMARTBIZ PROJECT · KELOMPOK INFORMATIKA</p></div>
+    <div class="card">
+      <div class="team-list">
+        <div class="team-member"><div class="team-number">01</div><strong>Ardan Setyaji Utomo</strong></div>
+        <div class="team-member"><div class="team-number">02</div><strong>Arbina Nafiatus Salwa</strong></div>
+        <div class="team-member"><div class="team-number">03</div><strong>Charla Rinjani Putri</strong></div>
+        <div class="team-member"><div class="team-number">04</div><strong>Nabila Dwi Cahyani</strong></div>
+        <div class="team-member"><div class="team-number">05</div><strong>Zhafira Azzahra</strong></div>
+      </div>
+      <div class="team-class">KELAS X TITL 2</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="section-title">TENTANG SMARTBIZ</div>
+<section class="about-card">
+  <div class="eyebrow">About this website</div>
+  <h2 style="margin:9px 0 5px;font-size:19px">Mengenal SMARTBIZ</h2>
+  <p><strong style="color:#e8bd63">SMARTBIZ</strong> merupakan gabungan dari kata <strong>“SMART”</strong> yang berarti cerdas dan <strong>“BIZ”</strong> yang merupakan singkatan informal dari <em>business</em> atau bisnis. Nama SMARTBIZ menggambarkan pemanfaatan cara berpikir yang cerdas dalam merencanakan dan mengelola usaha.</p>
+  <p>SMARTBIZ adalah website kalkulator bisnis sederhana yang berfungsi membantu pengguna melakukan perhitungan dasar usaha, mulai dari menghitung keuntungan atau kerugian, menentukan harga jual produk, menetapkan target laba, membuat simulasi penjualan, hingga menghitung titik impas atau <em>Break-Even Point</em> (BEP).</p>
+  <p>Tujuan dibuatnya SMARTBIZ adalah mempermudah proses perencanaan usaha, meningkatkan pemahaman pengguna terhadap perhitungan keuangan sederhana, serta membantu pengguna mempertimbangkan keputusan bisnis berdasarkan hasil perhitungan.</p>
+  <p>Website ini bermanfaat terutama dalam bidang <strong>kewirausahaan, pengelolaan bisnis, dan literasi keuangan</strong>. SMARTBIZ dapat digunakan sebagai media belajar bagi pelajar maupun calon wirausaha untuk memahami modal, biaya, harga jual, omzet, keuntungan, dan titik impas sebelum menjalankan atau mengembangkan usaha.</p>
+  <p class="about-note">Catatan: SMARTBIZ merupakan alat bantu simulasi dan pembelajaran. Hasil perhitungan bergantung pada data yang dimasukkan dan bukan jaminan keuntungan usaha.</p>
+</section>
+<footer><span>© 2026 SMARTBIZ · BUSINESS CALCULATOR</span><span>Kelompok Informatika</span></footer>
+</div>
+<div class="toast" id="toast">Hasil berhasil disalin!</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>Math.max(0,Number($(id).value)||0);
+const rupiah=n=>'Rp'+Math.round(Number.isFinite(n)?n:0).toLocaleString('id-ID');
+const pct=n=>(Number.isFinite(n)?n:0).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+function setText(id,value){$(id).textContent=value}
+function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),1900)}
+function calculateProfit(){
+ const modal=num('pModal'),sales=num('pRevenue'),other=num('pOther'),cost=modal+other,profit=sales-cost,margin=sales>0?profit/sales*100:0;
+ setText('profitLabel',profit>=0?'Keuntungan bersih':'Kerugian bersih');setText('profitValue',rupiah(Math.abs(profit)));$('profitValue').style.color=profit>=0?'var(--gold2)':'var(--red)';
+ setText('profitCost',rupiah(cost));setText('profitMargin',pct(margin));setText('profitSales',rupiah(sales));setText('profitTotal',rupiah(cost));
+}
+function calculatePrice(){
+ const cost=num('cCost')+num('cExtra'),m=num('cMargin');
+ if(m>=100){showToast('Margin harus kurang dari 100%.');return}
+ const price=m===0?cost:cost/(1-m/100),rounded=Math.ceil(price/100)*100;
+ setText('priceValue',rupiah(price));setText('priceCost',rupiah(cost));setText('priceProfit',rupiah(price-cost));setText('priceMargin',pct(m));setText('priceRounded',rupiah(rounded));
+}
+function calculateTarget(){
+ const price=num('tPrice'),cost=num('tCost'),goal=num('tGoal'),fixed=num('tFixed'),contribution=price-cost;
+ if(contribution<=0){setText('targetUnits','Tidak tercapai');setText('targetContribution',rupiah(contribution));setText('targetRevenue','—');setText('targetNet','—');setText('targetNote','Harga jual harus lebih tinggi daripada biaya per produk.');return}
+ const units=Math.ceil((goal+fixed)/contribution),revenue=units*price,net=units*contribution-fixed;
+ setText('targetUnits',units.toLocaleString('id-ID')+' unit');setText('targetContribution',rupiah(contribution));setText('targetGoal',rupiah(goal));setText('targetRevenue',rupiah(revenue));setText('targetNet',rupiah(net));setText('targetNote','Jumlah dibulatkan ke atas agar target keuntungan tercapai.');
+}
+function calculateSales(){
+ const qty=Math.floor(num('sQty')),price=num('sPrice'),cost=num('sCost'),fixed=num('sFixed'),revenue=qty*price,variable=qty*cost,profit=revenue-variable-fixed,margin=revenue>0?profit/revenue*100:0;
+ setText('salesProfit',rupiah(Math.abs(profit)));$('salesProfit').style.color=profit>=0?'var(--gold2)':'var(--red)';
+ setText('salesRevenue',rupiah(revenue));setText('salesVariable',rupiah(variable));setText('salesQty',qty.toLocaleString('id-ID')+' unit');setText('salesFixed',rupiah(fixed));setText('salesMargin',pct(margin));
+}
+function calculateBep(){
+ const fixed=num('bFixed'),price=num('bPrice'),variable=num('bVariable'),contribution=price-variable;
+ setText('bepContribution',rupiah(contribution));setText('bepFixed',rupiah(fixed));setText('bepPrice',rupiah(price));setText('bepVariable',rupiah(variable));
+ if(contribution<=0){setText('bepUnits','Tidak tercapai');setText('bepRevenue','—');showToast('Harga jual harus lebih tinggi dari biaya variabel.');return}
+ const units=Math.ceil(fixed/contribution);setText('bepUnits',units.toLocaleString('id-ID')+' unit');setText('bepRevenue',rupiah(units*price));
+}
+const calculators={profit:calculateProfit,price:calculatePrice,target:calculateTarget,sales:calculateSales,bep:calculateBep};
+function hideResults(){document.querySelectorAll('.result-card').forEach(card=>card.classList.add('result-hidden'));}
+function revealResult(tab){const card=document.querySelector('#panel-'+tab+' .result-card');if(card){card.classList.remove('result-hidden');card.style.animation='none';void card.offsetWidth;card.style.animation='';}}
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('hidden',p.id!=='panel-'+btn.dataset.tab));
+ hideResults();
+}));
+document.querySelectorAll('[data-reset]').forEach(btn=>btn.addEventListener('click',()=>{
+ const key=btn.dataset.reset;
+ const defaults={profit:{pModal:500000,pRevenue:750000,pOther:50000},price:{cCost:10000,cExtra:2000,cMargin:30},target:{tPrice:20000,tCost:12000,tGoal:500000,tFixed:100000},sales:{sQty:50,sPrice:15000,sCost:9000,sFixed:50000},bep:{bFixed:300000,bPrice:20000,bVariable:12000}};
+ Object.entries(defaults[key]).forEach(([id,v])=>$(id).value=v);
+ const card=document.querySelector('#panel-'+key+' .result-card');if(card)card.classList.add('result-hidden');
+ showToast('Formulir berhasil direset.');
+}));
+const runAndReveal=(key,fn)=>()=>{fn();if(key==='price'&&num('cMargin')>=100)return;if(key==='target'&&num('tPrice')<=num('tCost')){revealResult(key);return;}if(key==='bep'&&num('bPrice')<=num('bVariable')){revealResult(key);return;}revealResult(key);};
+$('calcProfit').onclick=runAndReveal('profit',calculateProfit);
+$('calcPrice').onclick=runAndReveal('price',calculatePrice);
+$('calcTarget').onclick=runAndReveal('target',calculateTarget);
+$('calcSales').onclick=runAndReveal('sales',calculateSales);
+$('calcBep').onclick=runAndReveal('bep',calculateBep);
+document.querySelectorAll('.primary').forEach(btn=>btn.addEventListener('click',()=>{btn.classList.add('pressed');setTimeout(()=>btn.classList.remove('pressed'),180)}));
+document.querySelectorAll('.result-card').forEach(card=>{
+ const btn=document.createElement('button');btn.className='secondary';btn.style.width='100%';btn.style.marginTop='14px';btn.textContent='Salin hasil perhitungan';
+ btn.addEventListener('click',async()=>{
+  const text=card.innerText.replace('HASIL PERHITUNGAN','HASIL PERHITUNGAN').trim();
+  try{await navigator.clipboard.writeText('SMARTBIZ\\n'+text);showToast('Hasil berhasil disalin!')}catch(e){const area=document.createElement('textarea');area.value='SMARTBIZ\\n'+text;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();showToast('Hasil berhasil disalin!')}
+ });card.appendChild(btn);
+});
+</script>
+</body>
+</html>
